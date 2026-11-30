@@ -1,22 +1,57 @@
-# Milestone 4 Test Matrix Plan
+# Milestone 4 — Final Test Plan
 
-The Canvas submission requires the final matrix to include valid, invalid, boundary, and important business-rule cases with expected and actual results.
+## Active Deployment
 
-The Excel deliverable created for Milestone 4 uses these core cases:
+https://main.dszcwlgff57mb.amplifyapp.com/
 
-1. Valid reservation with 4 attendees.
-2. Boundary reservation with 6 attendees.
-3. Invalid reservation with 7 attendees.
-4. Missing/blank attendee count.
-5. End time equal to start time.
-6. End time before start time.
-7. Duration greater than 120 minutes.
-8. Missing student ID.
-9. Missing room.
-10. Overlapping reservation for the same room/date/time.
-11. Retrieve a known saved confirmation number.
-12. Retrieve a nonexistent confirmation number.
+## Test Matrix
 
-## Live verification on November 22, 2026
+| Test | Scenario | Expected Result | Verification |
+|---|---|---|---|
+| M4-01 | Valid reservation with 4 attendees | Confirmed | Local browser pass |
+| M4-02 | Maximum capacity of 6 attendees | Confirmed | Automated backend pass |
+| M4-03 | Capacity exceeded with 7 attendees | Rejected | Automated backend and earlier browser pass |
+| M4-04 | Zero attendees | Rejected | Automated backend pass |
+| M4-05 | Invalid reservation date | Rejected | Automated backend pass |
+| M4-06 | Invalid start time | Rejected | Automated backend pass |
+| M4-07 | Maximum duration of 120 minutes | Confirmed | Local browser and automated backend pass |
+| M4-08 | Duration exceeding 120 minutes | Rejected | Automated backend and earlier HTTP pass |
+| M4-09 | Missing student ID | Rejected | Automated backend pass |
+| M4-10 | Invalid room | Rejected | Automated backend pass |
+| M4-11 | Overlapping reservation | Rejected | Local browser and automated backend pass |
+| M4-12 | Adjacent reservation | Confirmed | Local browser and automated backend pass |
+| M4-13 | Create persistent AWS reservation | Confirmed with reservation ID | AWS browser pass |
+| M4-14 | Retrieve existing AWS reservation | Saved reservation details displayed | AWS browser pass |
+| M4-15 | Retrieve nonexistent reservation ID | Not-found response | Pending AWS verification |
 
-All 12 cases passed on the [deployed Amplify site](https://main.d2pj03nocmnuea.amplifyapp.com/). The final test matrix records the actual results and evidence for each case. Separate API checks returned HTTP 201 for a saved reservation, 409 for an overlap, 200 for a saved ID, and 404 for an unknown ID.
+## Automated Backend Results
+
+Verification date: November 28, 2026.
+
+- Total tests: 21
+- Passed: 21
+- Failed: 0
+
+## HTTP Integration
+
+Local testing verified HTTP 200 confirmation responses, HTTP 400 rejection responses, and structured JSON communication between the frontend and Express backend.
+
+## Persistent Storage
+
+The deployed AWS application stores reservation records in DynamoDB and supports retrieval using the generated reservation identifier.
+
+Reservation creation and retrieval were successfully demonstrated.
+
+## Testing Instructions
+
+Use synthetic student identifiers such as TEST-001.
+
+Select available future reservation dates and time slots to prevent unintended conflicts with previously saved test reservations.
+
+## Verification Scope
+
+Automated backend tests, local browser tests, and AWS deployment tests are reported separately.
+
+Local test results do not automatically establish that identical scenarios passed on AWS.
+
+Earlier testing performed against the previous team deployment is separate from verification of the active deployment.
