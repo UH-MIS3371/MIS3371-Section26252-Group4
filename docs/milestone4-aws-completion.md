@@ -1,21 +1,84 @@
-# Milestone 4 AWS Deployment
+# Milestone 4 — AWS Deployment
 
-[Deployed Amplify site](https://main.d2pj03nocmnuea.amplifyapp.com/)
+## Active Deployment
 
-| Component | Deployment configuration |
-| --- | --- |
-| Amplify | `StudyRoomReservationM4`, branch `main`. Deploy the contents of `src/` at the site root. |
-| API Gateway | `StudyRoomReservation-API`, HTTP API, `default` stage, browser CORS enabled. |
-| Lambda | `StudyRoomReservation` in `us-east-1`, Node.js 24, handler `index.handler`, source `aws/lambda/index.mjs`. |
-| DynamoDB | `StudyRoomReservationsM4` in `us-east-1`, on-demand capacity, String partition key `pk`. |
+Deployed application:
 
-The frontend in `src/app.js` uses the deployed API endpoint. It sends a plain-text JSON body with `POST /default/StudyRoomReservation` and looks up records with `GET /default/StudyRoomReservation?id=<confirmation-id>`.
+https://main.dszcwlgff57mb.amplifyapp.com/
 
-Lambda reads the room schedule and uses a conditional DynamoDB transaction to write the schedule and reservation together. The execution role needs read and transactional write access to the table.
+## Deployment Configuration
 
-## Verify the deployment
+| Component | Configuration |
+|---|---|
+| AWS Amplify | StudyRoomReservation |
+| Amplify Branch | main |
+| API Gateway | HTTP API, default stage |
+| Lambda | TransactionProcessor |
+| Lambda Language | Python |
+| AWS Region | us-east-2 |
+| Lambda Source | aws/lambda/TransactionProcessor/lambda_function.py |
+| DynamoDB Table | StudyRoomReservations |
+| Partition Key | reservation_id |
 
-1. Open the deployed site and submit a booking with a synthetic ID such as `TEST-DEMO`.
-2. Copy the returned confirmation ID and refresh the page.
-3. Paste the ID in **Find Reservation** and verify that the saved details match.
-4. Submit an overlapping request for the same room and date, then look up `RSV-NOT-FOUND` to check both rejection paths.
+## API Endpoint
+
+https://hqf8dtpys7.execute-api.us-east-2.amazonaws.com/default/TransactionProcessor
+
+## Application Architecture
+
+The frontend is hosted through AWS Amplify. Reservation requests are transmitted through Amazon API Gateway to the TransactionProcessor Lambda function.
+
+Lambda performs authoritative reservation validation, checks existing reservations for conflicts, generates reservation identifiers, and stores transaction outcomes in DynamoDB.
+
+The frontend displays the returned confirmation or rejection information.
+
+## Implemented Functionality
+
+- Required field validation
+- Room selection validation
+- Reservation date validation
+- Capacity enforcement
+- Duration restrictions
+- Reservation conflict detection
+- Unique reservation ID generation
+- Persistent reservation storage
+- Reservation retrieval
+- Confirmation and rejection feedback
+- Transaction timestamps
+
+## Deployment Verification
+
+Reservation creation and retrieval were successfully demonstrated on the active Amplify application.
+
+To verify the deployment:
+
+1. Open the deployed application.
+2. Enter a synthetic student ID such as TEST-001.
+3. Select a room, reservation date, start time, duration, and attendee count.
+4. Submit the reservation.
+5. Copy the returned reservation ID.
+6. Refresh the application.
+7. Enter the reservation ID in the Retrieve Reservation section.
+8. Verify that the returned reservation details match the original request.
+
+## Previous Deployment
+
+The previous team deployment and its Lambda implementation are retained for reference.
+
+Previous Amplify URL:
+
+https://main.d2pj03nocmnuea.amplifyapp.com/
+
+Previous Lambda source:
+
+aws/lambda/index.mjs
+
+The active deployment documented above uses the TransactionProcessor implementation.
+
+## Known Limitations
+
+- The Python Lambda performs overlap checking before saving reservations but does not guarantee atomic conflict prevention for simultaneous requests.
+- Cancellation and automatic completion are not currently implemented.
+- Exact facility operating hours have not been specified.
+- Full transaction audit history remains partially implemented.
+- Not every automated local backend test has been repeated against the active AWS deployment.

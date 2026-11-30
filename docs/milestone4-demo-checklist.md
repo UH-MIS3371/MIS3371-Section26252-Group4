@@ -1,54 +1,70 @@
-# Milestone 4 Individual Demonstration Checklist
+# Milestone 4 — Individual Demonstration Checklist
 
-Canvas requires every student to record their own real-time demonstration.
+## Deployed Application
 
-## Recommended 5–8 minute flow
+https://main.dszcwlgff57mb.amplifyapp.com/
 
-1. **Introduction (about 20 seconds)**
-   - State your name.
-   - Identify the project as the Study Room Reservation System.
-   - Explain that the frontend communicates through API Gateway to Lambda and persistent DynamoDB storage.
+## Introduction
 
-2. **Open the deployed application**
-   - Show the browser URL bar so the deployed public URL is visible.
-   - Briefly identify the reservation fields.
+- Introduce yourself and the Study Room Reservation System.
+- Explain the presentation, application logic, and data tiers.
+- Identify AWS Amplify, API Gateway, Lambda, and DynamoDB.
 
-3. **Valid transaction**
-   - Submit a valid reservation, for example:
-     - Student ID: `TEST-DEMO`
-     - Room: Library 201
-     - Date: use a future date with an available time
-     - Start: `14:00`
-     - End: `15:00`
-     - Attendees: `4`
-   - Show the success response.
-   - Read the returned confirmation/reservation number.
+## Valid Reservation
 
-4. **Retrieve the saved transaction**
-   - Paste the returned confirmation number into the retrieval box.
-   - Retrieve it.
-   - Point out that the saved values match the submitted transaction.
-   - Refresh the page and retrieve the same ID again to demonstrate persistence.
+- Open the deployed application.
+- Enter a synthetic student ID such as TEST-001.
+- Select Library 201.
+- Select an available future reservation date.
+- Select a start time.
+- Select a duration of 60 minutes.
+- Enter four attendees.
+- Submit the reservation.
+- Display the confirmation and generated reservation ID.
 
-5. **Boundary case**
-   - Submit **6 attendees** in an available time slot.
-   - Explain that 6 is the maximum allowed and should be accepted.
+## Persistent Reservation Retrieval
 
-6. **Invalid / business-rule cases**
-   - Try **7 attendees** and show the rejection.
-   - Try an end time that is before the start time and show the rejection.
-   - Try a duration over 120 minutes and show the rejection.
-   - Try an overlapping reservation for the same room/date/time after one has already been confirmed and show the conflict response.
+- Copy the generated reservation ID.
+- Refresh the application.
+- Enter the ID in the Retrieve Reservation section.
+- Retrieve the saved transaction.
+- Verify that the stored information matches the original request.
 
-7. **Invalid retrieval**
-   - Search for an obviously nonexistent ID such as `RSV-NOT-FOUND`.
-   - Show the not-found response.
+## Boundary Testing
 
-8. **Close**
-   - State that the demonstration showed frontend input, backend validation, confirmation number generation, persistent storage, and retrieval.
+- Submit a reservation with six attendees.
+- Select a duration of 120 minutes.
+- Verify that a valid, available reservation is accepted.
 
-## Recording reminders
-- The professor requires your own recording.
-- Show the actual deployed application, not slides or screenshots.
-- Keep your face visible and explain what is happening.
-- Use the same scenarios recorded in the final test matrix.
+## Invalid Reservation Testing
+
+- Enter seven attendees and verify capacity enforcement.
+- Attempt to submit a request with missing required information.
+- Explain that the duration selector restricts reservations to 30, 60, 90, or 120 minutes.
+- Submit an overlapping reservation and inspect the returned response.
+- Attempt to retrieve a nonexistent reservation ID.
+
+## Backend Explanation
+
+- Explain independent application-tier validation.
+- Describe how the end time is calculated.
+- Explain reservation overlap detection.
+- Describe how Lambda stores reservation records in DynamoDB.
+- Explain how reservation IDs support retrieval.
+
+## Conclusion
+
+Summarize the completed transaction flow, validation rules, persistent storage, and reservation retrieval.
+
+## Recording Requirements
+
+- Show your face and screen.
+- Display the actual deployed application URL.
+- Demonstrate real reservation transactions.
+- Explain the system behavior.
+- Report actual observed results.
+- Use synthetic student identifiers.
+
+## Verification Notes
+
+This checklist describes demonstration procedures and expected behavior. It does not establish that every listed scenario has been successfully executed against the active AWS deployment.
